@@ -10,14 +10,14 @@ The codebase separates hardware drivers, binary protocol parsing, and display re
 
 ```text
 /
-├── ssd1306.py    # Standard MicroPython SSD1306 OLED display driver
+├── ssh1106.py    # MicroPython SSH1106 OLED display driver
 ├── ld2450.py     # UART reader and 30-byte binary frame parser for the LD2450
 └── main.py       # Hardware initialization and main read/display loop
 ```
 
 ### Module Breakdown
 * **`ld2450.py`**: Handles UART serial communication (256,000 baud), validates the `AA FF 03 00` header and `55 CC` footer, and decodes the 16-bit signed coordinate and speed bytes for up to 3 simultaneous targets.
-* **`ssd1306.py`**: Low-level I2C/SPI driver for controlling the monochrome OLED screen.
+* **`ssh1106.py`**: Low-level I2C/SPI driver for controlling the monochrome OLED screen.
 * **`main.py`**: Initializes the UART and I2C buses, polls the radar module for parsed target tuples, and draws coordinates/radar blips onto the screen.
 
 ---
@@ -26,7 +26,7 @@ The codebase separates hardware drivers, binary protocol parsing, and display re
 
 * **Microcontroller**: ESP32 or ESP8266 running MicroPython
 * **Radar Sensor**: Hi-Link HLK-LD2450 (24GHz Multi-Target Tracking Sensor)
-* **Display**: 0.96" or 1.3" SSD1306 OLED (128x64, I2C)
+* **Display**: 1.3" SSH1106 OLED (128x64, I2C)
 * **Power**: 5V power supply for the LD2450 (3.3V logic level on UART TX/RX)
 
 ---
@@ -40,7 +40,7 @@ The codebase separates hardware drivers, binary protocol parsing, and display re
 | **TX** | `GPIO 16` (RX2) | Radar transmit to ESP receive |
 | **RX** | `GPIO 17` (TX2) | Radar receive to ESP transmit |
 
-| SSD1306 OLED Pin | ESP32 Pin (Example) | Notes |
+| SSH1106 OLED Pin | ESP32 Pin (Example) | Notes |
 | :--- | :--- | :--- |
 | **VCC** | `3V3` | 3.3V logic power |
 | **GND** | `GND` | Common ground |
@@ -54,10 +54,10 @@ The codebase separates hardware drivers, binary protocol parsing, and display re
 ## Installation & Setup
 
 1. **Flash MicroPython** onto your ESP32/ESP8266 if not already installed.
-2. **Upload all files** (`ssd1306.py`, `ld2450.py`, and `main.py`) to the root directory (`/`) of the board using Thonny IDE or `mpremote`:
+2. **Upload all files** (`ssh1106.py`, `ld2450.py`, and `main.py`) to the root directory (`/`) of the board using Thonny IDE or `mpremote`:
    
    ```bash
-   mpremote cp ssd1306.py ld2450.py main.py :
+   mpremote cp ssh1106.py ld2450.py main.py :
    ```
 4. **Reset the board** to automatically run `main.py`.
 
