@@ -55,10 +55,11 @@ The codebase separates hardware drivers, binary protocol parsing, and display re
 
 1. **Flash MicroPython** onto your ESP32/ESP8266 if not already installed.
 2. **Upload all files** (`ssd1306.py`, `ld2450.py`, and `main.py`) to the root directory (`/`) of the board using Thonny IDE or `mpremote`:
+   
    ```bash
    mpremote cp ssd1306.py ld2450.py main.py :
    ```
-3. **Reset the board** to automatically run `main.py`.
+4. **Reset the board** to automatically run `main.py`.
 
 ---
 
