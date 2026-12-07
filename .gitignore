@@ -1,3 +1,17 @@
+# Compiled Python & MicroPython files
+__pycache__/
+*.py[cod]
+*.mpy
+
+# ESP firmware images
+*.bin
+
+# OS & backup clutter
+.DS_Store
+Thumbs.db
+*~
+*.bak
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
