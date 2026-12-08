@@ -54,11 +54,3 @@ def parse_package(hex_num):
       pass
   
   return coords
-
-print(parse_package(sample_package))
- 
-
-
-
-
-
